@@ -2,7 +2,7 @@
 name: harmony-next
 description: Use for HarmonyOS NEXT development help and local DevEco automation. Covers ArkTS/ArkUI/NDK API lookup, offline guide navigation, DevEco Studio and HarmonyOS Emulator tasks, hdc/uitest/aa/bm/hilog/hidumper diagnostics, ArkWeb/WebView DevTools and CDP evidence, and private DevEco interfaces such as CodeGenie, MCP, LanceDB, devecostudio://, ArkUI Inspector, Previewer, Profiler, Doctor, and UxTestService offline UI/UX audits.
 metadata:
-  version: "1.3.37"
+  version: "1.3.47"
 ---
 
 # HarmonyOS NEXT Agent Guide
@@ -20,7 +20,7 @@ Use `$HARMONY_NEXT_SKILL_DIR` from any working directory, including a normal app
 
 ## Version
 
-Current local skill version: `v1.3.37`.
+Current local skill version: `v1.3.47`.
 
 Reference snapshot: bundled `references/` are an offline HarmonyOS API 12-23 snapshot, not live web docs. HarmonyOS SDK 26.0.0 (API 26.0.0) reached Release on 2026-08-29; API 26 declaration pages are bundled under `references/JsEtsAPIReference/api26/`; full guides and examples remain pending.
 
@@ -39,6 +39,7 @@ Install/update entrypoints:
 
 1. **Classify the user request**
    - API, component, error, or code example: use `KITS.md`, `TASK_MAP.md`, and `INDEX.md`; do not read the DevEco playbooks.
+   - ArkUI Native UI, ContentSlot/NodeContent mounting, Node-API, CMake, or Rust FFI: read `references/ndkGuides/NDK开发与Node-API指南.md`; for a copyable Rust bridge, also use `references/templates/ndk-rust-ui/`.
    - Minimal project fixture, Empty Ability scaffold, HDC/uitest smoke app, or copyable HarmonyOS test project: use `references/quickStart/ets/minimal-project-scaffold.md` and `references/templates/empty-ability-app/`.
    - DevEco Studio IDE, plugins, local services, CodeGenie, MCP, LanceDB, `devecostudio://`, UxTestService, or offline UI/UX audit: read the IDE playbook.
    - HarmonyOS Command Line Tools download, archive install, PATH setup, or `codelinter -v` validation: read `references/ideGuides/独立命令行工具配置手册.md` and use `scripts/commandline_tools_manager.py`.
@@ -64,7 +65,7 @@ After resolving `HARMONY_NEXT_SKILL_DIR` from this `SKILL.md`:
 
 - 先按关键词命中路径：`rg -n "UIAbility|AbilityStage|Want" "$HARMONY_NEXT_SKILL_DIR/references/INDEX.md" | head`
 - 查某个 `@ohos.*` 模块：`rg -n "@ohos\\.app\\.ability\\.|@ohos\\.ability\\." "$HARMONY_NEXT_SKILL_DIR/references/INDEX.md" | rg "JsEtsAPIReference/" | head`
-- 查 NDK/C API 头文件：`rg -n "JsEtsAPIReference/topics/.*/.*\\.h\\.md$" "$HARMONY_NEXT_SKILL_DIR/references/INDEX.md" | rg "(napi|arkui|window|ability)" | head`
+- 查 NDK/C API 与 ArkUI Native：`rg -n "(JsEtsAPIReference/topics/.*/.*\\.h\\.md$|ContentSlot|NodeContent|ArkUI_NativeNodeAPI|Rust|FFI)" "$HARMONY_NEXT_SKILL_DIR/references/INDEX.md" | head`
 
 ## Tooling Script Skills
 
@@ -244,4 +245,4 @@ Verified boundary:
 - **ArkUI 优先声明式**：示例优先使用 `@Entry` / `@Component` / `build()`（除非文档明确是 NDK 或系统服务）。
 - **遇到高频在线 guide 外链**：先查 `references/JsEtsAPIReference/guides/` 是否已有离线页；没有时优先按官方 `getDocumentById` 正文整理离线入口页，再接入映射，不要把链接硬改到不等价的 API 页。
 
-<!-- version: 1.3.37 -->
+<!-- version: 1.3.47 -->
